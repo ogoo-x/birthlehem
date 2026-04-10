@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthlehem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #C8102E;
+      --off-white: #F5F0E8;
+      --dark: #1A1208;
+      --red-dark: #9B0D22;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--off-white);
+      color: var(--dark);
+      font-family: 'Crimson Pro', serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      mix-blend-mode: normal;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--off-white);
+      text-decoration: none;
+    }
+
+    .nav-link {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--off-white);
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .nav-link:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--red);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+
+    .hero::before {
+      content: 'BIRTHLEHEM';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 20vw, 18rem);
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.04);
+      white-space: nowrap;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 14vw, 12rem);
+      line-height: 0.9;
+      color: var(--off-white);
+      text-align: center;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.35s forwards;
+    }
+
+    .hero-divider {
+      width: 3rem;
+      height: 2px;
+      background: rgba(245,240,232,0.4);
+      margin: 2.5rem auto;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.55s forwards;
+    }
+
+    .hero-tagline {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(1.3rem, 3.5vw, 2rem);
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(245,240,232,0.88);
+      text-align: center;
+      letter-spacing: 0.04em;
+      max-width: 500px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 3.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid rgba(245,240,232,0.6);
+      color: var(--off-white);
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .btn:hover {
+      background: var(--off-white);
+      color: var(--red);
+      border-color: var(--off-white);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+    }
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.4);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: rgba(245,240,232,0.3);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 8rem 2rem;
+      background: var(--off-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .about-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 1;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+    }
+
+    .about-text {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #4A3F30;
+      font-weight: 300;
+    }
+
+    .about-text + .about-text {
+      margin-top: 1.2rem;
+    }
+
+    .about-verse {
+      margin-top: 2.5rem;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--red);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #6B5C45;
+      line-height: 1.7;
+    }
+
+    /* ── COLLECTION ── */
+    .collection {
+      background: var(--dark);
+      padding: 8rem 2rem;
+      text-align: center;
+    }
+
+    .collection-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+    }
+
+    .collection-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      color: var(--off-white);
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .collection-sub {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.5);
+      margin-bottom: 4rem;
+    }
+
+    .designs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .design-card {
+      background: #221A0D;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .design-card:hover { background: #2C2010; }
+
+    .design-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--swatch);
+    }
+
+    .design-card[data-color="cream"] { --swatch: #E8D9BA; }
+    .design-card[data-color="maroon"] { --swatch: #6B1020; }
+    .design-card[data-color="purple"] { --swatch: #3D1A4A; }
+    .design-card[data-color="green"] { --swatch: #1A3D2B; }
+
+    .design-swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--swatch);
+      margin: 0 auto 1.5rem;
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+
+    .design-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--off-white);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .design-theme {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.4);
+    }
+
+    /* ── POPUP BANNER ── */
+    .popup-banner {
+      background: var(--red);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .popup-banner::before {
+      content: 'APRIL 11–12';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 18vw, 14rem);
+      color: rgba(255,255,255,0.05);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .popup-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.6);
+      margin-bottom: 1rem;
+    }
+
+    .popup-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--off-white);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .popup-sub {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(245,240,232,0.7);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--off-white);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.3);
+    }
+
+    .footer-cmda {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.2);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.3; }
+      50% { transform: scaleY(0.6); opacity: 0.7; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.5rem; }
+      .about { grid-template-columns: 1fr; gap: 2.5rem; padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Birthlehem</a>
+    <a href="admin.html" class="nav-link">Admin</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">CMDA NAUTH Chapter · April 2026</p>
+    <h1 class="hero-title">Birthlehem</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Wear what you believe.</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn">Discover the Brand</a>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div>
+      <p class="about-label">Our Story</p>
+      <h2 class="about-heading">Faith Made Visible</h2>
+    </div>
+    <div>
+      <p class="about-text">Birthlehem is a faith-inspired streetwear brand built on one conviction: God's love is for everyone, in every space — the market, the campus, the street corner.</p>
+      <p class="about-text">We create premium graphic tees that carry the Gospel into everyday life. Not church merch. Not performance. Just truth, worn boldly.</p>
+      <p class="about-text">The name is a bridge between two words — <em>Birth</em> and <em>Bethlehem</em>. A reminder that something new began in an ordinary place, for ordinary people.</p>
+      <blockquote class="about-verse">
+        "For God so loved the world, that He gave His only Son."<br>
+        <small>— John 3:16</small>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="collection">
+    <p class="collection-label">Current Collection</p>
+    <h2 class="collection-title">EZPMC Drop</h2>
+    <p class="collection-sub">Four designs. One message. Wear what you believe.</p>
+    <div class="designs-grid">
+      <div class="design-card" data-color="cream">
+        <div class="design-swatch"></div>
+        <p class="design-name">For God So Loved</p>
+        <p class="design-theme">Cream · John 3:16</p>
+      </div>
+      <div class="design-card" data-color="maroon">
+        <div class="design-swatch"></div>
+        <p class="design-name">Bowl &amp; Towel</p>
+        <p class="design-theme">Maroon · Servant Leadership</p>
+      </div>
+      <div class="design-card" data-color="purple">
+        <div class="design-swatch"></div>
+        <p class="design-name">Royal Priesthood</p>
+        <p class="design-theme">Dark Purple · 1 Peter 2:9</p>
+      </div>
+      <div class="design-card" data-color="green">
+        <div class="design-swatch"></div>
+        <p class="design-name">Nigeria</p>
+        <p class="design-theme">Dark Green · Intercession</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPUP BANNER -->
+  <section class="popup-banner">
+    <p class="popup-label">Limited Pop-Up</p>
+    <h2 class="popup-title">EZPMC 2026</h2>
+    <p class="popup-sub">April 11 – 12 · Find us at the conference</p>
+    <a href="#" class="btn">Get Yours</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">Birthlehem</span>
+    <p class="footer-sub">Wear what you believe.</p>
+    <p class="footer-cmda">A venture of CMDA NAUTH Chapter · 2026</p>
+  </footer>
+
+</body>
+</html>
